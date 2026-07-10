@@ -1,0 +1,88 @@
+projekt:
+  name: "Aufzugsanlage Werk 3"
+  anlagen_nr: "A-2026-0142"
+  betreiber: "Muster GmbH"
+  standort: "Musterstraße 1, 12345 Musterstadt"
+  ersteller: "Max Mustermann"
+  datum: "2026-07-10"
+
+phasen:
+  - name: "Planung"
+    dokumente:
+      - titel: "Statische Berechnung Tragkonstruktion"
+        dok_nr: "PL-001"
+        datum: "2026-01-10"
+        ersteller: "Ingenieurbüro Meyer"
+        status: "vollständig"
+      - titel: "Gefährdungsbeurteilung Planung"
+        dok_nr: "PL-002"
+        datum: "2026-01-15"
+        ersteller: "Muster GmbH"
+        status: "vollständig"
+
+  - name: "Herstellung"
+    dokumente:
+      - titel: "Werksprüfzeugnis Tragseile"
+        dok_nr: "HE-001"
+        datum: "2026-02-20"
+        ersteller: "Seilwerk Nord AG"
+        status: "vollständig"
+      - titel: "Materialzeugnisse Stahlbau"
+        dok_nr: "HE-002"
+        datum: "2026-02-22"
+        ersteller: "Stahlbau Süd GmbH"
+        status: "vollständig"
+
+  - name: "Montage"
+    dokumente:
+      - titel: "Montageprotokoll"
+        dok_nr: "MO-001"
+        datum: "2026-04-05"
+        ersteller: "Aufzugsbau Schmidt"
+        status: "vollständig"
+
+  - name: "Prüfungen"
+    dokumente:
+      - titel: "Prüfbericht Zwischenprüfung"
+        dok_nr: "PR-001"
+        datum: "2026-04-10"
+        ersteller: "TÜV Beispiel"
+        status: "vollständig"
+      - titel: "Prüfbescheinigung vor Inbetriebnahme"
+        dok_nr: "PR-002"
+        datum: "2026-05-02"
+        ersteller: "TÜV Beispiel"
+        status: "vollständig"
+
+  - name: "Inbetriebsetzung"
+    dokumente:
+      - titel: "Inbetriebnahmeprotokoll"
+        dok_nr: "IB-001"
+        datum: "2026-05-05"
+        ersteller: "Aufzugsbau Schmidt"
+        status: "vollständig"
+
+  - name: "Betrieb"
+    dokumente:
+      - titel: "Betriebsanweisung"
+        dok_nr: "BE-001"
+        datum: "2026-05-10"
+        ersteller: "Muster GmbH"
+        status: "vollständig"
+      - titel: "Wartungsplan"
+        dok_nr: "BE-002"
+        datum: "2026-05-10"
+        ersteller: "Muster GmbH"
+        status: "vollständig"
+
+  - name: "Stillsetzung"
+    dokumente: []
+
+  - name: "Entsorgung"
+    dokumente: []
+
+pruefung:
+  pruefer: "Dipl.-Ing. Erika Schmidt"
+  datum: "2026-07-10"
+  ergebnis: "vollständig, keine Einwände"
+  bemerkungen: "Stillsetzung und Entsorgung noch nicht relevant, da Anlage in Betrieb."
