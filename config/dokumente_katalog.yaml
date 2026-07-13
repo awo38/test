@@ -1,70 +1,121 @@
-# Dokumentenkatalog: alle Dokumenttypen, die in einer VPU vorkommen können.
+# Dokumentenkatalog: Unterlagengruppen (UG) einer VPU, wie im Inhaltsverzeichnis
+# der Vorlage UG_0_Vorlage.docx aufgeführt.
 #
 # Jeder Eintrag:
-#   id       - eindeutiger Schlüssel (wird intern referenziert, z.B. von der TLA-Zuordnung)
-#   phase    - Lebenszyklus-Phase, in die das Dokument einsortiert wird
-#   titel    - Anzeigename in der Checkliste und im generierten Dokument
-#   vorlage  - Dateiname der Word-Vorlage in vorlagen/ (muss dort per docxtpl-Platzhaltern vorliegen)
-#
-# HINWEIS: Dies sind Platzhalter-Beispiele. Bitte an eure echten
-# Dokumenttypen und Vorlagen-Dateinamen anpassen.
+#   id             - Unterlagengruppen-Nr. (UG), z.B. "2.1"
+#   hauptgruppe    - übergeordnete UG-Hauptgruppe (0-7) zur Gruppierung in der Checkliste
+#   titel          - Anzeigename in Checkliste und generiertem Dokument
+#   vorlage        - Dateiname der Word-Vorlage in vorlagen/ (leer, falls noch keine vorliegt
+#                    -> Dokument wird beim Generieren übersprungen mit Warnhinweis)
+#   positionsliste - true, wenn die Vorlage eine Liste mehrerer Positionen mit je eigener
+#                    Ident-Nr. enthält (z.B. Zeichnungsverzeichnis). Für solche Dokumente wird
+#                    die Ident-Nr. NICHT global befüllt, da sonst alle Positionen denselben Wert
+#                    erhielten - das Verzeichnis muss aktuell manuell vervollständigt werden.
 
-- id: statische_berechnung
-  phase: Planung
-  titel: "Statische Berechnung"
-  vorlage: "statische_berechnung_vorlage.docx"
+- id: "0"
+  hauptgruppe: "0 - Allgemeines"
+  titel: "Inhaltsverzeichnis / Deckblatt VPU"
+  vorlage: "UG_0_Vorlage.docx"
+  positionsliste: false
 
-- id: gefaehrdungsbeurteilung
-  phase: Planung
-  titel: "Gefährdungsbeurteilung"
-  vorlage: "gefaehrdungsbeurteilung_vorlage.docx"
+- id: "1"
+  hauptgruppe: "1 - Anschreiben"
+  titel: "Anschreiben (Schriftverkehr)"
+  vorlage: ""
+  positionsliste: false
 
-- id: werksprüfzeugnis
-  phase: Herstellung
-  titel: "Werksprüfzeugnis"
-  vorlage: "werkspruefzeugnis_vorlage.docx"
+- id: "2.1"
+  hauptgruppe: "2 - Auslegung / Konstruktion"
+  titel: "Datenblatt"
+  vorlage: "UG_2.1_Vorlage.docx"
+  positionsliste: false
 
-- id: materialzeugnis
-  phase: Herstellung
-  titel: "Materialzeugnis"
-  vorlage: "materialzeugnis_vorlage.docx"
+- id: "2.2"
+  hauptgruppe: "2 - Auslegung / Konstruktion"
+  titel: "Zeichnung / Zeichnungsverzeichnis"
+  vorlage: "UG_2.2_Vorlage.docx"
+  positionsliste: true
 
-- id: montageprotokoll
-  phase: Montage
-  titel: "Montageprotokoll"
-  vorlage: "montageprotokoll_vorlage.docx"
+- id: "2.3"
+  hauptgruppe: "2 - Auslegung / Konstruktion"
+  titel: "Schweißplan"
+  vorlage: "UG_2.3_Vorlage.docx"
+  positionsliste: false
 
-- id: pruefbericht_zwischenpruefung
-  phase: Prüfungen
-  titel: "Prüfbericht Zwischenprüfung"
-  vorlage: "pruefbericht_vorlage.docx"
+- id: "2.4"
+  hauptgruppe: "2 - Auslegung / Konstruktion"
+  titel: "Stückliste / Stücklistenverzeichnis"
+  vorlage: "UG_2.4_Vorlage.docx"
+  positionsliste: true
 
-- id: pruefbescheinigung_inbetriebnahme
-  phase: Prüfungen
-  titel: "Prüfbescheinigung vor Inbetriebnahme"
-  vorlage: "pruefbescheinigung_vorlage.docx"
+- id: "2.5"
+  hauptgruppe: "2 - Auslegung / Konstruktion"
+  titel: "Sonstige Auslegungs-/Konstruktionsunterlage"
+  vorlage: ""
+  positionsliste: false
 
-- id: inbetriebnahmeprotokoll
-  phase: Inbetriebsetzung
-  titel: "Inbetriebnahmeprotokoll"
-  vorlage: "inbetriebnahmeprotokoll_vorlage.docx"
+- id: "3.1"
+  hauptgruppe: "3 - Nachweise"
+  titel: "Berechnung"
+  vorlage: ""
+  positionsliste: false
 
-- id: betriebsanweisung
-  phase: Betrieb
-  titel: "Betriebsanweisung"
-  vorlage: "betriebsanweisung_vorlage.docx"
+- id: "3.2"
+  hauptgruppe: "3 - Nachweise"
+  titel: "Sonstiger Nachweis"
+  vorlage: ""
+  positionsliste: false
 
-- id: wartungsplan
-  phase: Betrieb
-  titel: "Wartungsplan"
-  vorlage: "wartungsplan_vorlage.docx"
+- id: "4.1"
+  hauptgruppe: "4 - Materialien und Produkte"
+  titel: "Werkstoffprüfplan"
+  vorlage: "UG_4.1_Vorlage.docx"
+  positionsliste: false
 
-- id: stillsetzungsprotokoll
-  phase: Stillsetzung
-  titel: "Stillsetzungsprotokoll"
-  vorlage: "stillsetzungsprotokoll_vorlage.docx"
+- id: "4.2"
+  hauptgruppe: "4 - Materialien und Produkte"
+  titel: "Sonstige Material-/Produktunterlage"
+  vorlage: ""
+  positionsliste: false
 
-- id: entsorgungsnachweis
-  phase: Entsorgung
-  titel: "Entsorgungsnachweis"
-  vorlage: "entsorgungsnachweis_vorlage.docx"
+- id: "5.1"
+  hauptgruppe: "5 - Prüfpläne"
+  titel: "Bauprüfplan"
+  vorlage: "UG_5.1_Vorlage.docx"
+  positionsliste: false
+
+- id: "5.2"
+  hauptgruppe: "5 - Prüfpläne"
+  titel: "Montageprüfplan"
+  vorlage: "UG_5.2_Vorlage.docx"
+  positionsliste: false
+
+- id: "5.3"
+  hauptgruppe: "5 - Prüfpläne"
+  titel: "Funktionsprüfplan"
+  vorlage: ""
+  positionsliste: false
+
+- id: "6.1"
+  hauptgruppe: "6 - weitere technische Unterlagen"
+  titel: "Datenblattverzeichnis"
+  vorlage: "UG_6.1_Vorlage.docx"
+  positionsliste: true
+
+- id: "6.2"
+  hauptgruppe: "6 - weitere technische Unterlagen"
+  titel: "Beschichtungs-, Reinigungs- und Konservierungsplan"
+  vorlage: "UG_6.2_Vorlage.docx"
+  positionsliste: false
+
+- id: "7.1"
+  hauptgruppe: "7 - Abweichung gegenüber der Prüfung"
+  titel: "Abweichung 1"
+  vorlage: ""
+  positionsliste: false
+
+- id: "7.2"
+  hauptgruppe: "7 - Abweichung gegenüber der Prüfung"
+  titel: "Abweichung 2"
+  vorlage: ""
+  positionsliste: false

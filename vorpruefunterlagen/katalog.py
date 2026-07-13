@@ -9,9 +9,10 @@ TLA_KATALOG_PFAD = "config/tla_katalog.yaml"
 @dataclass
 class Dokumenttyp:
     id: str
-    phase: str
+    hauptgruppe: str
     titel: str
     vorlage: str
+    positionsliste: bool = False
 
 
 @dataclass

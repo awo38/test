@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from vorpruefunterlagen.dokument_generator import baue_kontext, baue_zip, fuelle_vorlage, vorlage_vorhanden
+from vorpruefunterlagen.dokument_generator import baue_werte, baue_zip, fuelle_vorlage, vorlage_vorhanden
 from vorpruefunterlagen.excel_import import PROJEKT_FELDER, importiere_excel
 from vorpruefunterlagen.katalog import lade_dokumente_katalog, lade_tla_katalog, vorausgewaehlte_dokumente
 
@@ -12,14 +12,24 @@ dokumente_katalog = lade_dokumente_katalog()
 tla_katalog = lade_tla_katalog()
 dokument_by_id = {d.id: d for d in dokumente_katalog}
 
-DOKUMENT_SPALTEN = ["dokument_id", "dok_nr", "datum", "ersteller", "status", "bemerkung"]
+DOKUMENT_SPALTEN = ["dokument_id", "ident_nr", "bemerkung"]
 FELD_LABELS = {
-    "name": "Anlagenname",
-    "anlagen_nr": "Anlagen-Nr.",
-    "betreiber": "Betreiber",
-    "standort": "Standort",
-    "ersteller": "Ersteller (VPU)",
+    "projekt": "Projekt",
+    "sachbegriff": "Sachbegriff",
+    "ua": "UA",
+    "projektname": "Projektname",
+    "vorgang": "Vorgang",
+    "spezifikation": "zugehörige Spezifikation",
+    "kpl_lfd_nr": "KPL-lfd. Nr.",
+    "einstufung": "Einstufung",
+    "anlagenteil": "Anlagenteil",
+    "anlage": "Anlage",
+    "anlagenkennzeichnung": "Anlagenkennzeichnung",
+    "auftragnehmer_hersteller": "Auftragnehmer / Hersteller",
+    "fabrik_auftrags_bestell_nr": "Fabrik-/Auftrags-/Bestell-Nr.",
+    "name": "Name (Ersteller)",
     "datum": "Datum",
+    "kuerzel": "Kürzel",
 }
 
 # ---------------------------------------------------------------------------
@@ -44,25 +54,27 @@ if st.session_state.get("_letzte_tla_auswahl") != ausgewaehlte_tla_ids:
 # ---------------------------------------------------------------------------
 # Schritt 2: Dokumenten-Checkliste
 # ---------------------------------------------------------------------------
-st.header("2. Benötigte Dokumente")
-st.caption("Je nach gewählter TLA sind Dokumente vorausgewählt. Die Auswahl kann angepasst werden.")
+st.header("2. Benötigte Unterlagengruppen (UG)")
+st.caption("Je nach gewählter TLA sind Unterlagengruppen vorausgewählt. Die Auswahl kann angepasst werden.")
 
-phasen_reihenfolge = []
+hauptgruppen_reihenfolge = []
 for d in dokumente_katalog:
-    if d.phase not in phasen_reihenfolge:
-        phasen_reihenfolge.append(d.phase)
+    if d.hauptgruppe not in hauptgruppen_reihenfolge:
+        hauptgruppen_reihenfolge.append(d.hauptgruppe)
 
 ausgewaehlte_dokumente_ids = []
-spalten = st.columns(len(phasen_reihenfolge)) if phasen_reihenfolge else []
-for spalte, phase in zip(spalten, phasen_reihenfolge):
-    with spalte:
-        st.markdown(f"**{phase}**")
-        for d in [d for d in dokumente_katalog if d.phase == phase]:
-            if st.checkbox(d.titel, key=f"chk_{d.id}"):
+for hauptgruppe in hauptgruppen_reihenfolge:
+    st.markdown(f"**{hauptgruppe}**")
+    unterspalten = st.columns(4)
+    eintraege = [d for d in dokumente_katalog if d.hauptgruppe == hauptgruppe]
+    for i, d in enumerate(eintraege):
+        with unterspalten[i % 4]:
+            label = f"{d.id} – {d.titel}" + ("" if vorlage_vorhanden(d.vorlage) else " (keine Vorlage)")
+            if st.checkbox(label, key=f"chk_{d.id}"):
                 ausgewaehlte_dokumente_ids.append(d.id)
 
 if not ausgewaehlte_dokumente_ids:
-    st.info("Bitte mindestens ein Dokument auswählen, um fortzufahren.")
+    st.info("Bitte mindestens eine Unterlagengruppe auswählen, um fortzufahren.")
     st.stop()
 
 # ---------------------------------------------------------------------------
@@ -91,15 +103,21 @@ with st.expander("Aus Excel importieren"):
             st.error(str(fehler))
 
 st.subheader("Projektdaten")
-projekt_spalten = st.columns(3)
+st.caption("Diese Angaben gelten global für alle ausgewählten Unterlagengruppen.")
+projekt_spalten = st.columns(4)
 for i, feld in enumerate(PROJEKT_FELDER):
     schluessel = f"projekt_{feld}"
     if schluessel not in st.session_state:
         st.session_state[schluessel] = st.session_state.projekt_daten.get(feld, "")
-    with projekt_spalten[i % 3]:
+    with projekt_spalten[i % 4]:
         st.session_state.projekt_daten[feld] = st.text_input(FELD_LABELS[feld], key=schluessel)
 
-st.subheader("Dokumentangaben")
+st.subheader("Dokumentangaben (Ident-Nr. je Unterlagengruppe)")
+st.caption(
+    "Für Verzeichnis-Dokumente (mehrere Positionen mit je eigener Ident-Nr., z.B. "
+    "Zeichnungs-/Stücklistenverzeichnis) kann hier keine einzelne Ident-Nr. hinterlegt werden "
+    "– diese Verzeichnisse müssen aktuell manuell vervollständigt werden."
+)
 
 importierte_daten = st.session_state.dokumente_daten
 importierte_daten = (
@@ -111,15 +129,16 @@ for dok_id in ausgewaehlte_dokumente_ids:
     if not importierte_daten.empty and dok_id in importierte_daten.index:
         zeile = importierte_daten.loc[dok_id].to_dict()
     else:
-        zeile = {"dok_nr": "", "datum": "", "ersteller": "", "status": "", "bemerkung": ""}
+        zeile = {"ident_nr": "", "bemerkung": ""}
     zeile["dokument_id"] = dok_id
-    zeile["titel"] = dokument_by_id[dok_id].titel
+    dok = dokument_by_id[dok_id]
+    zeile["titel"] = f"{dok.id} – {dok.titel}" + (" (Verzeichnis)" if dok.positionsliste else "")
     zeilen.append(zeile)
 
 bearbeitbare_tabelle = pd.DataFrame(zeilen)[["titel", "dokument_id"] + DOKUMENT_SPALTEN[1:]]
 bearbeitet = st.data_editor(
     bearbeitbare_tabelle,
-    column_order=["titel", "dok_nr", "datum", "ersteller", "status", "bemerkung"],
+    column_order=["titel", "ident_nr", "bemerkung"],
     disabled=["titel"],
     hide_index=True,
     width="stretch",
@@ -139,14 +158,14 @@ if st.button("VPU-Dokumente generieren", type="primary"):
     for _, zeile in bearbeitet.iterrows():
         dok = dokument_by_id[zeile["dokument_id"]]
         if not vorlage_vorhanden(dok.vorlage):
-            fehlende_vorlagen.append(dok.titel)
+            fehlende_vorlagen.append(f"{dok.id} – {dok.titel}")
             continue
-        kontext = baue_kontext(projekt, zeile.to_dict(), dok.titel, dok.phase)
-        inhalt = fuelle_vorlage(dok.vorlage, kontext)
-        generierte_dateien[f"{dok.id}.docx"] = inhalt
+        werte = baue_werte(projekt, zeile.get("ident_nr", ""), dok.positionsliste)
+        inhalt = fuelle_vorlage(dok.vorlage, werte)
+        generierte_dateien[f"UG_{dok.id}.docx"] = inhalt
 
     if fehlende_vorlagen:
-        st.warning(f"Keine Vorlage gefunden für: {', '.join(fehlende_vorlagen)} – wurde übersprungen.")
+        st.warning(f"Keine Vorlage hinterlegt für: {', '.join(fehlende_vorlagen)} – wurde übersprungen.")
 
     if generierte_dateien:
         st.success(f"{len(generierte_dateien)} Dokument(e) erzeugt.")

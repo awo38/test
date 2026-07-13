@@ -1,41 +1,34 @@
-# TLA-Katalog: Zuordnung TLA -> vorausgewählte Dokumente aus dokumente_katalog.yaml.
+# TLA-Katalog: Zuordnung TLA -> vorausgewählte Unterlagengruppen (UG-IDs, siehe
+# dokumente_katalog.yaml). Bei Mehrfachauswahl mehrerer TLAs wird die
+# Vereinigungsmenge der jeweiligen UGs vorausgewählt.
 #
-# Jeder Eintrag:
-#   id          - eindeutiger Schlüssel der TLA
-#   name        - Anzeigename in der Auswahl
-#   dokumente   - Liste von Dokument-IDs (siehe dokumente_katalog.yaml), die bei
-#                 Auswahl dieser TLA in der Checkliste vorausgewählt werden
-#
-# Bei Mehrfachauswahl mehrerer TLAs wird die Vereinigungsmenge der jeweiligen
-# Dokumente vorausgewählt.
-#
-# HINWEIS: Dies sind Platzhalter-Beispiele. Bitte an eure echten TLAs anpassen.
+# HINWEIS: Die genaue TLA -> UG Zuordnung wurde uns noch nicht mitgeteilt.
+# Dies sind Platzhalter-Beispiele (IDs an die reale UG-Struktur angepasst) -
+# bitte durch die echte Zuordnung ersetzen.
 
 - id: TLA-1
-  name: "TLA 1 – Aufzugsanlagen"
+  name: "TLA 1 – Beispiel A"
   dokumente:
-    - statische_berechnung
-    - montageprotokoll
-    - pruefbescheinigung_inbetriebnahme
-    - inbetriebnahmeprotokoll
-    - betriebsanweisung
-    - wartungsplan
+    - "2.1"
+    - "2.2"
+    - "2.4"
+    - "4.1"
+    - "5.1"
+    - "5.2"
 
 - id: TLA-2
-  name: "TLA 2 – Druckbehälter"
+  name: "TLA 2 – Beispiel B"
   dokumente:
-    - statische_berechnung
-    - werksprüfzeugnis
-    - materialzeugnis
-    - pruefbericht_zwischenpruefung
-    - pruefbescheinigung_inbetriebnahme
-    - betriebsanweisung
+    - "2.1"
+    - "2.3"
+    - "4.1"
+    - "6.1"
+    - "6.2"
 
 - id: TLA-3
-  name: "TLA 3 – Krananlagen"
+  name: "TLA 3 – Beispiel C"
   dokumente:
-    - gefaehrdungsbeurteilung
-    - montageprotokoll
-    - pruefbericht_zwischenpruefung
-    - inbetriebnahmeprotokoll
-    - wartungsplan
+    - "2.2"
+    - "2.4"
+    - "5.1"
+    - "6.2"

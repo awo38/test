@@ -1,9 +1,9 @@
 # Vorprüfunterlagen-Generator (VPU)
 
 Interaktive Web-App zur Erstellung von Vorprüfunterlagen: TLA(s) auswählen,
-benötigte Dokumente per Checkliste bestätigen, Daten einpflegen (manuell
-oder per Excel-Import) und daraus die passenden, hinterlegten Word-Vorlagen
-automatisch ausfüllen.
+benötigte Unterlagengruppen (UG) per Checkliste bestätigen, VPU-Daten
+einpflegen (manuell oder per Excel-Import) und daraus die hinterlegten
+Word-Vorlagen automatisch ausfüllen.
 
 ## Installation
 
@@ -21,55 +21,77 @@ Die App öffnet sich im Browser (Standard: http://localhost:8501) und führt
 durch vier Schritte:
 
 1. **TLA auswählen** – Mehrfachauswahl der relevanten TLA(s).
-2. **Benötigte Dokumente** – Checkliste aller Dokumenttypen, gruppiert nach
-   Lebenszyklus-Phase (Planung, Herstellung, Montage, Prüfungen,
-   Inbetriebsetzung, Betrieb, Stillsetzung, Entsorgung). Je nach gewählter
-   TLA sind die zugehörigen Dokumente vorausgewählt (bei mehreren TLAs die
-   Vereinigungsmenge); die Auswahl lässt sich manuell anpassen.
-3. **VPU-Daten einpflegen** – Projektdaten und Dokumentangaben (Dok.-Nr.,
-   Datum, Ersteller, Status, Bemerkung) direkt im Formular bearbeiten, oder
-   per Excel-Import (`.xlsx`) vorbefüllen.
-4. **Word-Dokumente erzeugen** – Für jedes ausgewählte Dokument wird die
-   hinterlegte Word-Vorlage automatisch ausgefüllt; alle erzeugten
-   Dokumente können gebündelt als ZIP heruntergeladen werden.
+2. **Benötigte Unterlagengruppen (UG)** – Checkliste aller UGs (0–7 mit
+   Untergliederung, entsprechend dem Inhaltsverzeichnis der VPU). Je nach
+   gewählter TLA sind die zugehörigen UGs vorausgewählt (bei mehreren TLAs
+   die Vereinigungsmenge); die Auswahl lässt sich manuell anpassen. UGs ohne
+   hinterlegte Vorlage sind mit "(keine Vorlage)" gekennzeichnet.
+3. **VPU-Daten einpflegen** – Projektweite Angaben (Projekt, Sachbegriff, UA,
+   Projektname, Vorgang, Spezifikation, Anlage, Anlagenteil, ...) sowie je UG
+   die Ident-Nr., direkt im Formular oder per Excel-Import (`.xlsx`).
+4. **Word-Dokumente erzeugen** – Für jede ausgewählte UG mit hinterlegter
+   Vorlage werden die `[Platzhalter]` durch die eingepflegten Werte ersetzt;
+   alle erzeugten Dokumente können gebündelt als ZIP heruntergeladen werden.
 
-## Konfiguration anpassen (echte TLAs/Dokumente/Vorlagen)
+## Wichtiger Hinweis zu den mitgelieferten Vorlagen
 
-Die mitgelieferten Inhalte sind **Platzhalter-Beispiele** und müssen durch
-die echten Firmendaten ersetzt werden – ohne Codeänderung:
+Die Vorlagen in `vorlagen/` sind reale VPU-Dokumente eines früheren Projekts
+(Erneuerung einer Caissonwanddurchführung). Zwei Dinge sind zu beachten:
 
-- `config/dokumente_katalog.yaml` – Katalog aller Dokumenttypen (Phase,
-  Anzeigename, zugehörige Word-Vorlage in `vorlagen/`).
-- `config/tla_katalog.yaml` – Zuordnung TLA → vorausgewählte Dokument-IDs.
-- `vorlagen/*.docx` – die eigentlichen Word-Vorlagen. Platzhalter im
-  [docxtpl](https://docxtpl.readthedocs.io/)-Format (`{{ platzhalter }}`),
-  verfügbare Felder: `projekt_name`, `projekt_anlagen_nr`,
-  `projekt_betreiber`, `projekt_standort`, `projekt_ersteller`,
-  `projekt_datum`, `titel`, `phase`, `dok_nr`, `datum`, `ersteller`,
-  `status`, `bemerkung`. Der Dateiname muss mit dem `vorlage`-Eintrag im
-  Dokumentenkatalog übereinstimmen. Fehlt eine Vorlage, wird das
-  betreffende Dokument beim Generieren übersprungen (mit Warnhinweis).
+- **Offene `[Platzhalter]`** (z. B. `[Projekt]`, `[Anlage]`, `[Ident-Nr.]`)
+  werden von der App automatisch befüllt.
+- **Bereits vorhandene Altdaten aus dem Ursprungsprojekt** (z. B. Datumsangaben,
+  Namen, Revisionsstände, technische Fließtexte wie Berechnungsgrundlagen
+  oder der Beschichtungsplan-Text) sind **fester Bestandteil der Vorlage** und
+  werden von der Platzhalter-Ersetzung **nicht** angefasst. Diese Inhalte
+  müssen vor der Wiederverwendung als generische Vorlage manuell bereinigt
+  bzw. an das neue Projekt angepasst werden.
 
-Mit `scripts/erstelle_beispiel_vorlagen.py` lassen sich die
-Platzhalter-Vorlagen aus dem aktuellen Dokumentenkatalog neu erzeugen –
-nützlich als Ausgangspunkt, um das Platzhalterformat in den echten
-Vorlagen zu übernehmen.
+Verzeichnis-Dokumente mit mehreren Positionen (Zeichnungsverzeichnis UG 2.2,
+Stücklistenverzeichnis UG 2.4, Datenblattverzeichnis UG 6.1) haben je Position
+eine eigene Ident-Nr. – diese werden aktuell **nicht** automatisch befüllt
+(sonst bekämen alle Positionen denselben Wert) und müssen weiterhin manuell
+in Word ausgefüllt werden.
+
+## Konfiguration anpassen (echte TLAs/UGs/Vorlagen)
+
+Ohne Codeänderung anpassbar:
+
+- `config/dokumente_katalog.yaml` – Katalog aller Unterlagengruppen
+  (Hauptgruppe, Anzeigename, zugehörige Word-Vorlage in `vorlagen/`,
+  `positionsliste: true/false`).
+- `config/tla_katalog.yaml` – Zuordnung TLA → vorausgewählte UG-IDs.
+  **Die aktuellen TLA-Einträge sind Platzhalter-Beispiele** – die reale
+  TLA-Zuordnung war zum Zeitpunkt der Erstellung noch nicht bekannt und muss
+  hier nachgetragen werden.
+- `vorlagen/*.docx` – die Word-Vorlagen. Platzhalter-Format: `[Feldname]`
+  irgendwo im Fließtext oder in Tabellenzellen. Verfügbare Felder: `Projekt`,
+  `Sachbegriff`, `UA`, `Projektname`, `Vorgang`, `Spezifikation`,
+  `KPL-lfd. Nr.`, `Einstufung`, `Anlagenteil`, `Anlage`,
+  `Anlagenkennzeichnung`, `Auftragnehmer / Hersteller`,
+  `Fabrik-/Auftrags-/Bestell-Nr.`, `Name`, `Datum`, `Kürzel` sowie
+  `Ident-Nr.` (nur bei UGs ohne Positionsliste). Der Dateiname muss mit dem
+  `vorlage`-Eintrag im Dokumentenkatalog übereinstimmen. Fehlt eine Vorlage,
+  wird die UG beim Generieren übersprungen (mit Warnhinweis).
 
 ## Excel-Import-Format
 
 Die Import-Datei benötigt zwei Tabellenblätter (siehe
 `beispiele/beispiel_import.xlsx`):
 
-- **Projekt** – Spalten `Feld`, `Wert`; Zeilen: `name`, `anlagen_nr`,
-  `betreiber`, `standort`, `ersteller`, `datum`.
-- **Dokumente** – Spalten `dokument_id` (ID aus `dokumente_katalog.yaml`),
-  `dok_nr`, `datum`, `ersteller`, `status`, `bemerkung`.
+- **Projekt** – Spalten `Feld`, `Wert`; Zeilen: `projekt`, `sachbegriff`,
+  `ua`, `projektname`, `vorgang`, `spezifikation`, `kpl_lfd_nr`,
+  `einstufung`, `anlagenteil`, `anlage`, `anlagenkennzeichnung`,
+  `auftragnehmer_hersteller`, `fabrik_auftrags_bestell_nr`, `name`, `datum`,
+  `kuerzel`.
+- **Dokumente** – Spalten `dokument_id` (UG-Nr. aus
+  `dokumente_katalog.yaml`, z. B. `2.1`), `ident_nr`, `bemerkung`.
 
 ## Alternative: einfaches CLI-Skript (Übersichtsdokument aus YAML)
 
-Für ein einzelnes zusammenfassendes Übersichtsdokument (alle Phasen in
-einer Datei, ohne TLA-Auswahl/Vorlagen) steht weiterhin das ursprüngliche
-CLI-Skript zur Verfügung:
+Für ein einzelnes zusammenfassendes Lebenszyklus-Übersichtsdokument (ohne
+UG-Systematik/Vorlagen, alle Phasen in einer Datei) steht weiterhin das
+ursprüngliche CLI-Skript zur Verfügung:
 
 ```bash
 python3 -m vorpruefunterlagen.cli beispiele/beispiel_projekt.yaml -o Vorpruefunterlagen.docx

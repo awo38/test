@@ -1,15 +1,32 @@
 import pandas as pd
 
-PROJEKT_FELDER = ["name", "anlagen_nr", "betreiber", "standort", "ersteller", "datum"]
-DOKUMENT_SPALTEN = ["dokument_id", "dok_nr", "datum", "ersteller", "status", "bemerkung"]
+PROJEKT_FELDER = [
+    "projekt",
+    "sachbegriff",
+    "ua",
+    "projektname",
+    "vorgang",
+    "spezifikation",
+    "kpl_lfd_nr",
+    "einstufung",
+    "anlagenteil",
+    "anlage",
+    "anlagenkennzeichnung",
+    "auftragnehmer_hersteller",
+    "fabrik_auftrags_bestell_nr",
+    "name",
+    "datum",
+    "kuerzel",
+]
+DOKUMENT_SPALTEN = ["dokument_id", "ident_nr", "bemerkung"]
 
 
 def importiere_excel(datei) -> tuple[dict, pd.DataFrame]:
     """Liest eine VPU-Excel-Datei ein.
 
     Erwartet zwei Tabellenblätter:
-      - "Projekt": Spalten "Feld", "Wert" (Zeilen: name, anlagen_nr, betreiber, standort, ersteller, datum)
-      - "Dokumente": Spalten dokument_id, dok_nr, datum, ersteller, status, bemerkung
+      - "Projekt": Spalten "Feld", "Wert" (Zeilen: siehe PROJEKT_FELDER)
+      - "Dokumente": Spalten dokument_id, ident_nr, bemerkung
 
     Gibt (projekt_dict, dokumente_dataframe) zurück.
     """
@@ -28,6 +45,7 @@ def importiere_excel(datei) -> tuple[dict, pd.DataFrame]:
     }
 
     dokumente_df = blaetter["Dokumente"].fillna("")
+    dokumente_df["dokument_id"] = dokumente_df["dokument_id"].astype(str)
     fehlende_spalten = set(DOKUMENT_SPALTEN) - set(dokumente_df.columns)
     if fehlende_spalten:
         raise ValueError(f"Tabellenblatt 'Dokumente' fehlt Spalten: {sorted(fehlende_spalten)}")
