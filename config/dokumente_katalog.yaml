@@ -1,0 +1,70 @@
+# Dokumentenkatalog: alle Dokumenttypen, die in einer VPU vorkommen können.
+#
+# Jeder Eintrag:
+#   id       - eindeutiger Schlüssel (wird intern referenziert, z.B. von der TLA-Zuordnung)
+#   phase    - Lebenszyklus-Phase, in die das Dokument einsortiert wird
+#   titel    - Anzeigename in der Checkliste und im generierten Dokument
+#   vorlage  - Dateiname der Word-Vorlage in vorlagen/ (muss dort per docxtpl-Platzhaltern vorliegen)
+#
+# HINWEIS: Dies sind Platzhalter-Beispiele. Bitte an eure echten
+# Dokumenttypen und Vorlagen-Dateinamen anpassen.
+
+- id: statische_berechnung
+  phase: Planung
+  titel: "Statische Berechnung"
+  vorlage: "statische_berechnung_vorlage.docx"
+
+- id: gefaehrdungsbeurteilung
+  phase: Planung
+  titel: "Gefährdungsbeurteilung"
+  vorlage: "gefaehrdungsbeurteilung_vorlage.docx"
+
+- id: werksprüfzeugnis
+  phase: Herstellung
+  titel: "Werksprüfzeugnis"
+  vorlage: "werkspruefzeugnis_vorlage.docx"
+
+- id: materialzeugnis
+  phase: Herstellung
+  titel: "Materialzeugnis"
+  vorlage: "materialzeugnis_vorlage.docx"
+
+- id: montageprotokoll
+  phase: Montage
+  titel: "Montageprotokoll"
+  vorlage: "montageprotokoll_vorlage.docx"
+
+- id: pruefbericht_zwischenpruefung
+  phase: Prüfungen
+  titel: "Prüfbericht Zwischenprüfung"
+  vorlage: "pruefbericht_vorlage.docx"
+
+- id: pruefbescheinigung_inbetriebnahme
+  phase: Prüfungen
+  titel: "Prüfbescheinigung vor Inbetriebnahme"
+  vorlage: "pruefbescheinigung_vorlage.docx"
+
+- id: inbetriebnahmeprotokoll
+  phase: Inbetriebsetzung
+  titel: "Inbetriebnahmeprotokoll"
+  vorlage: "inbetriebnahmeprotokoll_vorlage.docx"
+
+- id: betriebsanweisung
+  phase: Betrieb
+  titel: "Betriebsanweisung"
+  vorlage: "betriebsanweisung_vorlage.docx"
+
+- id: wartungsplan
+  phase: Betrieb
+  titel: "Wartungsplan"
+  vorlage: "wartungsplan_vorlage.docx"
+
+- id: stillsetzungsprotokoll
+  phase: Stillsetzung
+  titel: "Stillsetzungsprotokoll"
+  vorlage: "stillsetzungsprotokoll_vorlage.docx"
+
+- id: entsorgungsnachweis
+  phase: Entsorgung
+  titel: "Entsorgungsnachweis"
+  vorlage: "entsorgungsnachweis_vorlage.docx"

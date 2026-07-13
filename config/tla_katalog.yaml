@@ -1,0 +1,41 @@
+# TLA-Katalog: Zuordnung TLA -> vorausgewählte Dokumente aus dokumente_katalog.yaml.
+#
+# Jeder Eintrag:
+#   id          - eindeutiger Schlüssel der TLA
+#   name        - Anzeigename in der Auswahl
+#   dokumente   - Liste von Dokument-IDs (siehe dokumente_katalog.yaml), die bei
+#                 Auswahl dieser TLA in der Checkliste vorausgewählt werden
+#
+# Bei Mehrfachauswahl mehrerer TLAs wird die Vereinigungsmenge der jeweiligen
+# Dokumente vorausgewählt.
+#
+# HINWEIS: Dies sind Platzhalter-Beispiele. Bitte an eure echten TLAs anpassen.
+
+- id: TLA-1
+  name: "TLA 1 – Aufzugsanlagen"
+  dokumente:
+    - statische_berechnung
+    - montageprotokoll
+    - pruefbescheinigung_inbetriebnahme
+    - inbetriebnahmeprotokoll
+    - betriebsanweisung
+    - wartungsplan
+
+- id: TLA-2
+  name: "TLA 2 – Druckbehälter"
+  dokumente:
+    - statische_berechnung
+    - werksprüfzeugnis
+    - materialzeugnis
+    - pruefbericht_zwischenpruefung
+    - pruefbescheinigung_inbetriebnahme
+    - betriebsanweisung
+
+- id: TLA-3
+  name: "TLA 3 – Krananlagen"
+  dokumente:
+    - gefaehrdungsbeurteilung
+    - montageprotokoll
+    - pruefbericht_zwischenpruefung
+    - inbetriebnahmeprotokoll
+    - wartungsplan
