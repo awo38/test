@@ -60,10 +60,12 @@ Ohne Codeänderung anpassbar:
 - `config/dokumente_katalog.yaml` – Katalog aller Unterlagengruppen
   (Hauptgruppe, Anzeigename, zugehörige Word-Vorlage in `vorlagen/`,
   `positionsliste: true/false`).
-- `config/tla_katalog.yaml` – Zuordnung TLA → vorausgewählte UG-IDs.
-  **Die aktuellen TLA-Einträge sind Platzhalter-Beispiele** – die reale
-  TLA-Zuordnung war zum Zeitpunkt der Erstellung noch nicht bekannt und muss
-  hier nachgetragen werden.
+- `config/tla_katalog.yaml` – Zuordnung TLA → vorausgewählte UG-IDs. Enthält
+  die 15 TLAs aus Kap. 1.01–1.27. **Aktueller Planungsstand:** alle TLAs
+  benötigen dasselbe UG-Set (0.0, 2.1, 2.2, 2.4, 4.1, 5.1, 5.2, 6.1) – falls
+  sich das UG-Set künftig pro TLA unterscheiden soll, hier die `dokumente`-Liste
+  je TLA anpassen (die YAML-Anker (`&standard_ug_set`/`*standard_ug_set`)
+  sorgen aktuell dafür, dass alle TLAs dieselbe Liste referenzieren).
 - `vorlagen/*.docx` – die Word-Vorlagen. Platzhalter-Format: `[Feldname]`
   irgendwo im Fließtext oder in Tabellenzellen. Verfügbare Felder: `Projekt`,
   `Sachbegriff`, `UA`, `Projektname`, `Vorgang`, `Spezifikation`,

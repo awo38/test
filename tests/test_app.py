@@ -1,16 +1,20 @@
 from streamlit.testing.v1 import AppTest
 
+TLA_01_NAME = "Kap. 1.01 – TLA Nr. 1: Verfahrenstechnische Einrichtungen und Anlagen"
+
 
 def test_tla_auswahl_selektiert_dokumente_vor():
     at = AppTest.from_file("app.py")
     at.run(timeout=30)
 
-    at.multiselect[0].select("TLA 1 – Beispiel A").run(timeout=30)
+    at.multiselect[0].select(TLA_01_NAME).run(timeout=30)
     assert not at.exception
 
     checkbox_werte = {cb.label: cb.value for cb in at.checkbox}
     assert checkbox_werte["2.1 – Datenblatt"] is True
     assert checkbox_werte["4.1 – Werkstoffprüfplan"] is True
+    assert checkbox_werte["6.1 – Datenblattverzeichnis"] is True
+    assert checkbox_werte["2.3 – Schweißplan"] is False
     assert checkbox_werte["6.2 – Beschichtungs-, Reinigungs- und Konservierungsplan"] is False
 
 
@@ -18,7 +22,7 @@ def test_excel_import_und_generierung():
     at = AppTest.from_file("app.py")
     at.run(timeout=30)
 
-    at.multiselect[0].select("TLA 1 – Beispiel A").run(timeout=30)
+    at.multiselect[0].select(TLA_01_NAME).run(timeout=30)
 
     with open("beispiele/beispiel_import.xlsx", "rb") as f:
         inhalt = f.read()

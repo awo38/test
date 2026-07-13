@@ -12,7 +12,7 @@
 #                    die Ident-Nr. NICHT global befüllt, da sonst alle Positionen denselben Wert
 #                    erhielten - das Verzeichnis muss aktuell manuell vervollständigt werden.
 
-- id: "0"
+- id: "0.0"
   hauptgruppe: "0 - Allgemeines"
   titel: "Inhaltsverzeichnis / Deckblatt VPU"
   vorlage: "UG_0_Vorlage.docx"
@@ -106,6 +106,12 @@
   hauptgruppe: "6 - weitere technische Unterlagen"
   titel: "Beschichtungs-, Reinigungs- und Konservierungsplan"
   vorlage: "UG_6.2_Vorlage.docx"
+  positionsliste: false
+
+- id: "6.3"
+  hauptgruppe: "6 - weitere technische Unterlagen"
+  titel: "Sonstige weitere technische Unterlage"
+  vorlage: ""
   positionsliste: false
 
 - id: "7.1"

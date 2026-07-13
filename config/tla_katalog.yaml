@@ -2,33 +2,74 @@
 # dokumente_katalog.yaml). Bei Mehrfachauswahl mehrerer TLAs wird die
 # Vereinigungsmenge der jeweiligen UGs vorausgewählt.
 #
-# HINWEIS: Die genaue TLA -> UG Zuordnung wurde uns noch nicht mitgeteilt.
-# Dies sind Platzhalter-Beispiele (IDs an die reale UG-Struktur angepasst) -
-# bitte durch die echte Zuordnung ersetzen.
+# Stand: alle TLAs benötigen aktuell dasselbe UG-Set
+# (0.0, 2.1, 2.2, 2.4, 4.1, 5.1, 5.2, 6.1) - so vom Nutzer als erster
+# Planungsstand vorgegeben. Kann bei Bedarf pro TLA weiter differenziert werden.
 
-- id: TLA-1
-  name: "TLA 1 – Beispiel A"
-  dokumente:
+- id: "TLA-01"
+  name: "Kap. 1.01 – TLA Nr. 1: Verfahrenstechnische Einrichtungen und Anlagen"
+  dokumente: &standard_ug_set
+    - "0.0"
     - "2.1"
     - "2.2"
     - "2.4"
     - "4.1"
     - "5.1"
     - "5.2"
-
-- id: TLA-2
-  name: "TLA 2 – Beispiel B"
-  dokumente:
-    - "2.1"
-    - "2.3"
-    - "4.1"
     - "6.1"
-    - "6.2"
 
-- id: TLA-3
-  name: "TLA 3 – Beispiel C"
-  dokumente:
-    - "2.2"
-    - "2.4"
-    - "5.1"
-    - "6.2"
+- id: "TLA-02"
+  name: "Kap. 1.02 – TLA Nr. 2: Apparate und Behälter"
+  dokumente: *standard_ug_set
+
+- id: "TLA-03"
+  name: "Kap. 1.03 – TLA Nr. 3: Behälter aus Kunststoffen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-04"
+  name: "Kap. 1.04 – TLA Nr. 4: Armaturen Teil 1 und Teil 2"
+  dokumente: *standard_ug_set
+
+- id: "TLA-05"
+  name: "Kap. 1.05 – TLA Nr. 5: Armaturen aus Kunststoffen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-06"
+  name: "Kap. 1.06 – TLA Nr. 6: Pumpen Teil 1 und Teil 2"
+  dokumente: *standard_ug_set
+
+- id: "TLA-07"
+  name: "Kap. 1.07 – TLA Nr. 7: Rohrleitungen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-08"
+  name: "Kap. 1.08 – TLA Nr. 8: Rohrleitungen aus Kunststoffen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-09"
+  name: "Kap. 1.09 – TLA Nr. 9: Rührwerke"
+  dokumente: *standard_ug_set
+
+- id: "TLA-10"
+  name: "Kap. 1.10 – TLA Nr. 10: Auskleidungen und Wannen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-11"
+  name: "Kap. 1.11 – TLA Nr. 11: Handschuh- und gleichwertige Boxen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-12"
+  name: "Kap. 1.12 – TLA Nr. 12: Elektro- und leittechnische Einrichtungen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-13"
+  name: "Kap. 1.13 – nicht belegt"
+  dokumente: *standard_ug_set
+
+- id: "TLA-25"
+  name: "Kap. 1.25 – TLA Nr. 25: Innenverpackungen zur Aufnahme von radioaktiven Stoffen"
+  dokumente: *standard_ug_set
+
+- id: "TLA-27"
+  name: "Kap. 1.27 – TLA Nr. 27: Doppeldecker für Fässer"
+  dokumente: *standard_ug_set
