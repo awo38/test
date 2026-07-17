@@ -1,9 +1,14 @@
-# Vorprüfunterlagen-Generator (VPU)
+# Vorprüfunterlagen-Generator (VPU) & Schweißkalkulation Rohrleitungen
 
-Interaktive Web-App zur Erstellung von Vorprüfunterlagen: TLA(s) auswählen,
-benötigte Unterlagengruppen (UG) per Checkliste bestätigen, VPU-Daten
-einpflegen (manuell oder per Excel-Import) und daraus die hinterlegten
-Word-Vorlagen automatisch ausfüllen.
+Dieses Repository enthält zwei unabhängige Streamlit-Werkzeuge:
+
+1. **Vorprüfunterlagen-Generator (VPU)** – Haupt-App (`app.py`), siehe unten.
+2. **Schweißkalkulation Rohrleitungen** – Zeitkalkulation für Rohrleitungs-
+   Baugruppen inkl. isometrischer Skizze, siehe
+   [Abschnitt weiter unten](#schweißkalkulation-rohrleitungen).
+
+Beide Tools laufen in derselben Streamlit-Multipage-App; nach dem Start ist
+die Schweißkalkulation über die Seitenleiste erreichbar.
 
 ## Installation
 
@@ -17,8 +22,13 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Die App öffnet sich im Browser (Standard: http://localhost:8501) und führt
-durch vier Schritte:
+Die App öffnet sich im Browser (Standard: http://localhost:8501). Über die
+Seitenleiste links kann zwischen "app" (VPU-Generator, Startseite) und
+"Schweisskalkulation" gewechselt werden.
+
+## VPU-Generator
+
+Führt durch vier Schritte:
 
 1. **TLA auswählen** – Mehrfachauswahl der relevanten TLA(s).
 2. **Benötigte Unterlagengruppen (UG)** – Checkliste aller UGs (0–7 mit
@@ -101,7 +111,73 @@ python3 -m vorpruefunterlagen.cli beispiele/beispiel_projekt.yaml -o Vorpruefunt
 
 Aufbau der YAML-Datei siehe `beispiele/beispiel_projekt.yaml`.
 
-## Tests
+---
+
+## Schweißkalkulation Rohrleitungen
+
+Seite `pages/1_Schweisskalkulation.py`. Damit lässt sich für eine
+Baugruppe (z. B. eine Rohrleitungstrasse) aus einzelnen Bauteilen
+(gerades Rohr, Bogen, T-Stück/Abzweig, Reduzierstück, Flanschverbindung)
+die benötigte Montage-/Schweißzeit berechnen und eine schematische
+isometrische Skizze der Baugruppe anzeigen.
+
+### Datengrundlage
+
+`data/aufmassfaktoren_rohrleitungsmontage.xlsx` – Linde AG, Werksgruppe
+TVT München, "DIN/ANSI – Aufmaßfaktoren für Rohrleitungsmontage,
+oberirdisch" (ZCHG 4-82921). Ein Tabellenblatt je Nennweite (DN6–DN1950)
+mit Aufmaßfaktoren (Stunden je Einheit) für ca. 30 Positionen (Rohr
+verlegen, Rundnaht/Kehlnaht/Segmentnaht/T-Stutzennaht schweißen,
+Formstück einpassen, Flanschverbindung, Armatur einbauen, Druckprobe, …),
+je nach Position konstant je DN oder abhängig von der Wanddicke.
+
+Die Arbeitsmappe wurde aus gescannten/OCR-erfassten PDF-Originaltabellen
+übertragen (siehe Blatt "Hinweise" in der Datei). Bei
+geschäftskritischer Verwendung empfiehlt sich ein Abgleich mit den
+Original-Scans, insbesondere bei Sonderformteilen (Pos. 3.5–3.9) und bei
+Nennweiten > DN1000 (mehrseitige Originaltabellen).
+
+`schweisskalkulation/katalog.py` parst die Arbeitsmappe automatisch beim
+Start der App (gecacht); Tabellenblätter, die mehrere Nennweiten
+zusammenfassen (z. B. `DN1100_1200_1300_1350`), werden anhand der
+DN-Kennzeichnung in der Zeile "Schedule ->" korrekt in einzelne
+Nennweiten aufgeteilt.
+
+### Fachliche Annahmen zur Bauteil-Zuordnung
+
+Welche Positionen der Aufmaßfaktoren-Tabelle zu welchem Bauteiltyp
+gehören, ist in `schweisskalkulation/kalkulation.py` hinterlegt (Docstring
+am Dateianfang) und dort bei Bedarf anpassbar:
+
+| Bauteiltyp | Positionen |
+|---|---|
+| Gerades Rohr | 1.1 (Verlegen, je Lfm) + 3.1 (1 Rundnaht) |
+| Rohrbogen | 2.2 (Einpassen) + 2× 3.1 (Anschlussnähte), optional 3.3 (Segmentnähte) |
+| T-Stück / Abzweig | 2.3 (Einpassen) + 2× 3.1 (Hauptlauf) + 3.4 (Stutzennaht je Abzweig) |
+| Reduzierstück | 2.2 (Einpassen, großes Ende) + je 1× 3.1 an beiden Enden |
+| Flanschverbindung | 4.1/4.2/4.3 je Druckstufe, bei Demontage × 0.7 (Pos. 4.8) |
+
+Der Werkstoffmultiplikator (Pos. 3.10) ist als editierbares Feld je
+Bauteil verfügbar und wirkt nur auf die Schweißnaht-Positionen (3.1–3.8).
+
+### Isometrische Skizze
+
+Keine CAD-Zeichnung, sondern eine schematische Lageskizze
+(`schweisskalkulation/isometrie.py`, matplotlib): Jedes Bauteil wird als
+Streckenabschnitt in einer von 6 wählbaren Raumrichtungen
+(Ost/West/Nord/Süd/Oben/Unten) gezeichnet, in Reihenfolge der Baugruppe
+aneinandergereiht und isometrisch projiziert. Verbindungsstellen werden
+als Schweißnaht (rotes Kreuz) bzw. Flanschverbindung (schwarzes Quadrat)
+markiert, jedes Bauteil ist mit Typ, DN und relevanten Kennwerten
+beschriftet.
+
+### Tests
+
+```bash
+python3 -m pytest tests/test_schweisskalkulation.py
+```
+
+## Tests (alle)
 
 ```bash
 python3 -m pytest tests/
